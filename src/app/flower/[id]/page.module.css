@@ -1,0 +1,240 @@
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 80vh;
+  margin-left: calc(-50vw + 50%);
+  overflow: hidden;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg-primary) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 120px);
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 0.9;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.container {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-xl) 0;
+  gap: var(--space-xl);
+}
+
+.sidebar {
+  width: 280px;
+  position: sticky;
+  top: 120px;
+  height: max-content;
+  flex-shrink: 0;
+}
+
+.tocList {
+  list-style: none;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tocLink {
+  color: var(--text-secondary);
+  transition: color var(--duration-fast);
+  cursor: pointer;
+  display: block;
+}
+
+.tocLink:hover, .tocLinkActive {
+  color: var(--accent);
+}
+
+.content {
+  flex: 1;
+  padding-bottom: var(--space-2xl);
+}
+
+.section {
+  scroll-margin-top: 120px;
+  margin-bottom: var(--space-2xl);
+  font-family: var(--font-mono);
+}
+
+.sectionHeader {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: var(--space-md);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th, .table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.table th {
+  color: var(--text-secondary);
+  font-weight: 400;
+  width: 30%;
+}
+
+.table td {
+  color: var(--text-primary);
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.careCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-md);
+}
+
+.careCardTitle {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.careCardValue {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.purchaseSection {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.btnPrimary {
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 24px 48px;
+  border: none;
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.btnPrimary:hover {
+  background: var(--bg-primary);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.communityPhotos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.photoWrapper {
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.photoWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow);
+}
+
+.photoWrapper:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 1024px) {
+  .container {
+    flex-direction: column;
+    padding: var(--space-md);
+  }
+  .sidebar {
+    position: static;
+    width: 100%;
+    margin-bottom: var(--space-xl);
+  }
+  .tocList {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cardGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .purchaseSection {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-md);
+  }
+  .communityPhotos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
